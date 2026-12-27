@@ -5,8 +5,11 @@
  */
 
 // reCAPTCHA v3 Keys
-define('RECAPTCHA_SITE_KEY', '6LemWGIsAAAAAMQ-p2uDqG-1E0yz_YGNurnT4hW0');
-define('RECAPTCHA_SECRET_KEY', '6LemWGIsAAAAAMtBEpzRiq-LyiQRpfuXEQRaXgfl');
+require_once __DIR__ . '/../app/bootstrap.php';
+
+// The site key is public by design (it ships in the HTML). The secret key is not.
+define('RECAPTCHA_SITE_KEY', \OneClick\Support\Env::required('RECAPTCHA_SITE_KEY'));
+define('RECAPTCHA_SECRET_KEY', \OneClick\Support\Env::required('RECAPTCHA_SECRET_KEY'));
 define('RECAPTCHA_VERIFY_URL', 'https://www.google.com/recaptcha/api/siteverify');
 
 /**

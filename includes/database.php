@@ -3,22 +3,28 @@
  * Database Connection Class
  * Handles database connection and operations for OneClick Insurance
  */
+require_once __DIR__ . '/../app/bootstrap.php';
+
+use OneClick\Support\Env;
+
 class Database {
-    // private $host = "localhost";
-    // private $username = "root";
-    // private $password = "";
-    // private $database = "oneclick";
-    // private $conn;
-    private $host = "srv839.hstgr.io";
-    private $username = "u511651506_oneclick";
-    private $password = "Raja@123321@";
-    private $database = "u511651506_oneclick";
+    private $host;
+    private $username;
+    private $password;
+    private $database;
     private $conn;
 
     /**
-     * Constructor - Establishes database connection
+     * Constructor - Establishes database connection.
+     * Credentials come from .env only. They are never hardcoded here: this file is in git,
+     * and a credential in git is a credential the whole world has.
      */
     public function __construct() {
+        $this->host     = Env::required('DB_HOST');
+        $this->username = Env::required('DB_USER');
+        $this->password = Env::required('DB_PASS');
+        $this->database = Env::required('DB_NAME');
+
         try {
             $this->conn = new mysqli($this->host, $this->username, $this->password, $this->database);
             

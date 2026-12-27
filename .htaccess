@@ -1,6 +1,26 @@
 RewriteEngine On
 RewriteBase /
 
+# --- Deny access to application internals -------------------------------------
+# These are reachable over HTTP otherwise, because they are real files inside the
+# web root and so never reach the catch-all rewrite below.
+RewriteRule ^(app|storage|db|docs|vendor)/ - [F,L]
+
+# The insurer's API kit must never be downloadable: it contains their integration
+# specification and sample payloads.
+RewriteRule ^Indusind_API_kit_product/ - [F,L]
+
+# Secrets, VCS metadata and dependency manifests.
+RewriteRule ^(\.env|\.git|\.gitignore|\.gitattributes) - [F,L]
+RewriteRule ^composer\.(json|lock)$ - [F,L]
+
+# Debug and test endpoints. These connect to the database and print errors.
+RewriteRule ^(test_error|simple_test|debug_error)\.php$ - [F,L]
+
+# A copied-out backup of application source.
+RewriteRule ^backupcode\.html$ - [F,L]
+# ------------------------------------------------------------------------------
+
 # Redirect to www if not present
 RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^(.*)$ http://www.%{HTTP_HOST}/$1 [R=301,L]

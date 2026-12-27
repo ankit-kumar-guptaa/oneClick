@@ -1,0 +1,24 @@
+# Secrets — never commit
+.env
+
+# Runtime
+storage/logs/*
+!storage/logs/.gitkeep
+*.log
+
+# Dependencies (composer.lock is committed, vendor is not)
+/vendor/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+
+# Insurer kit sample payloads. Confidential to IndusInd — not committed.
+# Regenerate: see docs/DEVELOPMENT.md
+storage/mock/
+
+# IndusInd's integration kit: confidential to them, and large. Kept locally, never pushed.
+# .htaccess also blocks it over HTTP in case it is present on the server.
+Indusind_API_kit_product/

@@ -3,15 +3,18 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../app/bootstrap.php';
+
+use OneClick\Support\Env;
 
 function send_mail($toEmail, $subject, $htmlBody, $replyToEmail = null, $replyToName = null, $attachments = []) {
     $mail = new PHPMailer(true);
     try {
         $mail->isSMTP();
-        $mail->Host = 'smtp.hostinger.com';
+        $mail->Host = Env::get('MAIL_HOST', 'smtp.hostinger.com');
         $mail->SMTPAuth = true;
-        $mail->Username = 'no-reply@oneclickinsurer.com';
-        $mail->Password = 'Raja@123321@';
+        $mail->Username = Env::required('MAIL_USERNAME');
+        $mail->Password = Env::required('MAIL_PASSWORD');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
         $mail->Port = 465;
 

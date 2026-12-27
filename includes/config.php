@@ -15,9 +15,9 @@ define('ENCRYPTION_KEY', 'your_unique_encryption_key_here');
 
 require_once __DIR__ . '/recaptcha_config.php';
 
-// Error Reporting (Set to 0 in production)
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+// Error reporting is configured once, in app/bootstrap.php, from APP_ENV and APP_DEBUG.
+// It is deliberately NOT set here: this file is included after bootstrap, so anything set
+// here would override it and could switch stack traces back on in production.
 
 // Start output buffering
 ob_start();
